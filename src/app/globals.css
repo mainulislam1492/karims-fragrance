@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fbf7ef; --surface: #fffdf8; --ink: #2b2118; --muted: #6f6454; --line: #e4d9c1;
+  --gold: #b08a3e; --gold-ink: #86621b; --on-gold: #1c1408; --danger: #a8311f; --ok: #2f6b3b;
+
+  --bg-rgb: 251 247 239; --surface-rgb: 255 253 248; --ink-rgb: 43 33 24; --muted-rgb: 111 100 84; --line-rgb: 228 217 193;
+  --gold-rgb: 176 138 62; --gold-ink-rgb: 134 98 27; --on-gold-rgb: 28 20 8; --danger-rgb: 168 49 31; --ok-rgb: 47 107 59;
+}
+.dark {
+  --bg: #0d0c0a; --surface: #171512; --ink: #f2ead8; --muted: #a79b84; --line: #2e2a22;
+  --gold: #d4af37; --gold-ink: #dcb94e; --on-gold: #17110a; --danger: #ef7d6b; --ok: #7fc48d;
+
+  --bg-rgb: 13 12 10; --surface-rgb: 23 21 18; --ink-rgb: 242 234 216; --muted-rgb: 167 155 132; --line-rgb: 46 42 34;
+  --gold-rgb: 212 175 55; --gold-ink-rgb: 220 185 78; --on-gold-rgb: 23 17 10; --danger-rgb: 239 125 107; --ok-rgb: 127 196 141;
+}
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body { @apply bg-bg text-ink font-sans antialiased; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-gold { @apply btn bg-gold text-on-gold hover:brightness-110; }
+  .btn-outline { @apply btn border border-line text-ink hover:border-gold; }
+  .btn-ghost { @apply btn text-muted hover:text-ink; }
+  .btn-danger { @apply btn border border-danger/40 text-danger hover:bg-danger/10; }
+  .input { @apply w-full rounded-md border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-gold focus:outline-none; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .panel { @apply rounded-lg border border-line bg-surface; }
+  .badge { @apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-xs text-muted; }
+  .h1 { @apply font-display text-4xl font-semibold leading-tight sm:text-5xl; }
+  .h2 { @apply font-display text-2xl font-semibold sm:text-3xl; }
+  .msg-error { @apply rounded-md border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger; }
+  .msg-ok { @apply rounded-md border border-ok/40 bg-ok/10 px-3 py-2 text-sm text-ok; }
+}
+@media print {
+  body { background: #fff; color: #000; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
