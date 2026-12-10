@@ -4,6 +4,7 @@ import { getUserProfile } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { logout } from '@/actions/auth';
 import ThemeToggle from './theme-toggle';
+import Image from 'next/image';
 
 export default async function Header() {
   const { user, profile } = await getUserProfile();
@@ -17,7 +18,14 @@ export default async function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur print:hidden">
       <div className="wrap flex h-16 items-center gap-4">
-        <Link href="/" className="font-display text-2xl font-semibold tracking-wide">Karim&rsquo;s Fragrance</Link>
+        {/* <Link href="/" className="font-display text-2xl font-semibold tracking-wide">Karim&rsquo;s Fragrance</Link> */}
+<Link href="/" className="flex min-w-0 shrink items-center gap-2" aria-label="Karim's Fragrance, home">
+  <Image src="/logo-dark.png" alt="" width={120} height={120} priority className="h-9 w-auto dark:hidden" />
+  <Image src="/logo.png" alt="" width={120} height={120} priority className="hidden h-9 w-auto dark:block" />
+<span className="font-display text-lg font-semibold leading-[0.95] sm:text-2xl sm:leading-none sm:tracking-wide">
+    <span className="block sm:inline">Karim&rsquo;s</span>{' '}
+    <span className="block sm:inline">Fragrance</span>
+  </span></Link>
         <nav className="ml-6 hidden gap-1 md:flex" aria-label="Main">
           {links.map((l) => <Link key={l.href} href={l.href} className="btn-ghost">{l.label}</Link>)}
           {profile?.role === 'admin' && <Link href="/admin" className="btn-ghost">Dashboard</Link>}

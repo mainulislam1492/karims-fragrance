@@ -8,6 +8,13 @@ import { checkImage, EXT } from '@/lib/upload';
 import { slugify } from '@/lib/utils';
 import { ORDER_STATUSES, type FormState } from '@/lib/types';
 
+
+export async function confirmBkashPayment(fd: FormData) {
+  const { sb } = await requireAdmin();
+  await sb.rpc('admin_confirm_bkash_payment', { p_order: String(fd.get('id')) });
+  revalidatePath('/admin/orders'); revalidatePath('/orders');
+}
+
 const variantSchema = z.object({
   id: z.string().uuid().optional().nullable(), size_ml: z.coerce.number().int().min(1).max(1000),
   price: z.coerce.number().int().min(0).max(1_000_000), stock: z.coerce.number().int().min(0).max(100_000),
@@ -116,7 +123,8 @@ export async function updateOrderStatus(fd: FormData) {
 
 export async function saveAbout(_: FormState, fd: FormData): Promise<FormState> {
   const { sb } = await requireAdmin();
-  const keys = ['brand_story', 'facebook_url', 'instagram_url', 'whatsapp_url', 'developer_credits'];
+  // const keys = ['brand_story', 'facebook_url', 'instagram_url', 'whatsapp_url', 'developer_credits'];
+  const keys = ['brand_story', 'facebook_url', 'instagram_url', 'whatsapp_url', 'developer_credits', 'bkash_number'];
   for (const k of keys) {
     const v = String(fd.get(k) ?? '').trim().slice(0, 4000);
     if (k.endsWith('_url') && v && !/^https?:\/\//.test(v)) return { error: 'Links must start with https://' };

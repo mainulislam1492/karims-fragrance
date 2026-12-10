@@ -3,6 +3,8 @@ import { requireUser } from '@/lib/auth';
 import CheckoutForm from '@/components/checkout-form';
 export const metadata = { title: 'Checkout' };
 export const dynamic = 'force-dynamic';
+import { getSettings } from '@/lib/data';
+
 
 export default async function Checkout({ searchParams }: { searchParams: Promise<{ buy?: string; qty?: string }> }) {
   const sp = await searchParams;
@@ -21,10 +23,12 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
   if (!raw.length) redirect(sp.buy ? '/products' : '/cart');
   const lines = raw.map((i) => ({ name: i.variant.product.name, size: i.variant.size_ml, qty: i.quantity, unit: i.variant.price }));
   const total = lines.reduce((n, l) => n + l.unit * l.qty, 0);
+  const bkashNumber = (await getSettings()).bkash_number ?? '';
   return (
     <div className="wrap space-y-8 py-10">
       <h1 className="h1">Checkout</h1>
-      <CheckoutForm lines={lines} total={total} buy={sp.buy} qty={buyQty} defaults={{ name: profile.full_name, phone: profile.phone ?? '' }} />
+      <CheckoutForm lines={lines} total={total} buy={sp.buy} qty={buyQty} bkashNumber={bkashNumber} defaults={{ name: profile.full_name, phone: profile.phone ?? '' }} />
+      {/* <CheckoutForm lines={lines} total={total} buy={sp.buy} qty={buyQty} defaults={{ name: profile.full_name, phone: profile.phone ?? '' }} /> */}
     </div>
   );
 }
